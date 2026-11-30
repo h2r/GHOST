@@ -3,8 +3,7 @@
 Static project page for **"GHOST in the Robots: Real-Time Exocentric Dual-Robot VR
 Teleoperation from Onboard Cameras."** No build step — plain HTML/CSS/JS.
 
-The page is intentionally **anonymous** for double-blind review and is structured so
-de-anonymizing later is a small edit (see *De-anonymizing* below).
+Paper: [arXiv:2608.29080](https://arxiv.org/abs/2608.29080) · Code: [h2r/GHOST](https://github.com/h2r/GHOST)
 
 ## Run locally
 
@@ -53,22 +52,18 @@ Notes:
   (paper) mapping — display 3↔file 4, display 4↔file 3, display 8↔file 5, and files
   6/7/8 → displays 5/6/7. Verified visually, so no renaming needed.
 
-## De-anonymizing (camera-ready / public version)
+## Setup instructions
 
-Open `index.html` and follow the comment block near the top. In short:
-1. Replace the `#authors` block with the commented-out real-author markup right below it.
-2. Re-enable the **arXiv** and **Code** buttons in the hero and add real links.
-3. Update the **BibTeX** entry (`#bibtex`).
-
-The real author list is kept only in an HTML comment in `index.html` and is **not**
-rendered on the page.
+The **Setup** section (`#setup` in `index.html`) links the three repos: `h2r/GHOST`
+(Unity client), `h2r/spot_ros2_multi_ws` (ROS 2 server) and `h2r/SpotObserver`
+(perception). Keep it in sync with the top-level `README.md` when the setup changes.
 
 ## Structure
 
 ```
 index.html          all content/sections
 css/style.css        styles (light/dark, responsive)
-js/main.js           placeholders, copy-BibTeX, nav highlight, PDF check
+js/main.js           placeholders, copy buttons, nav highlight
 assets/
   images/            figures + teaser-poster.svg
   images/tasks/      task1..task9
