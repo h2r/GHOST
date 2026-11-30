@@ -30,6 +30,7 @@
         <a href="#abstract">Abstract</a>
         <a href="#system">System</a>
         <a href="#tasks">Tasks</a>
+        <a href="#results">Results</a>
         <a href="#setup">Setup</a>
         <a href="#bibtex">BibTeX</a>
       </nav>
@@ -229,8 +230,112 @@
       <figure class="task task--spatial"><div class="media media--task"><img class="fig" alt="Door Passthrough" src="assets/images/tasks/7_final.jpg" data-fallback="6 · Door Passthrough" data-src-hint="assets/images/tasks/7_final.jpg" /></div><figcaption><span class="task__n">6</span> Door Passthrough</figcaption></figure>
       <figure class="task task--spatial"><div class="media media--task"><img class="fig" alt="Dust-pan Sweep" src="assets/images/tasks/8_final.jpg" data-fallback="7 · Dust-pan Sweep" data-src-hint="assets/images/tasks/8_final.jpg" /></div><figcaption><span class="task__n">7</span> Dust-pan Sweep</figcaption></figure>
       <figure class="task task--spatial"><div class="media media--task"><img class="fig" alt="Bedsheet Folding" src="assets/images/tasks/5_final.jpg" data-fallback="8 · Bedsheet Folding" data-src-hint="assets/images/tasks/5_final.jpg" /></div><figcaption><span class="task__n">8</span> Bedsheet Folding</figcaption></figure>
-      <figure class="task task--bimanual"><div class="media media--task"><img class="fig" alt="Knot Tying" src="assets/images/tasks/9_final.jpg" data-fallback="9 · Knot Tying" data-src-hint="assets/images/tasks/9_final.jpg" /></div><figcaption><span class="task__n">9</span> Knot Tying</figcaption></figure>
+      <figure class="task task--bimanual"><div class="media media--task"><img class="fig" alt="Rope Tying" src="assets/images/tasks/9_final.jpg" data-fallback="9 · Rope Tying" data-src-hint="assets/images/tasks/9_final.jpg" /></div><figcaption><span class="task__n">9</span> Rope Tying</figcaption></figure>
     </div>
+    </div>
+  </section>
+
+  <!-- ===================== RESULTS ===================== -->
+  <section id="results" class="section wrap">
+    <h2 class="section__title">Results</h2>
+    <p class="prose">
+      We compared GHOST with the official Boston Dynamics tablet interface, which uses velocity control from each
+      robot's own point of view and needs one tablet per robot. We ran two studies: novices on two tasks, and experts
+      on all nine.
+    </p>
+
+    <h3 class="minihead minihead--lg">Novice user study</h3>
+    <p class="prose">
+      15 first-time operators, with little or no VR or robot experience, did plush toy handoff and box pick-and-place
+      with both interfaces. Each got 10–15 minutes of practice per interface, and the order was counterbalanced.
+    </p>
+    <div class="callouts callouts--row">
+      <div class="callout"><div class="callout__big">1.6×</div><div class="callout__lbl">the tablet's success rate on plush toy handoff</div></div>
+      <div class="callout"><div class="callout__big">4×</div><div class="callout__lbl">the tablet's success rate on box pick-and-place</div></div>
+      <div class="callout"><div class="callout__big">64.8 <span>vs. 52.8</span></div><div class="callout__lbl">System Usability Scale score out of 100 (higher on average, but not statistically significant: p&nbsp;=&nbsp;0.16)</div></div>
+    </div>
+    <figure class="results-fig results-fig--narrow">
+      <div class="media media--chart">
+        <img class="fig" alt="Novice task completion times and success rates for the tablet and GHOST on plush toy handoff and box pick-and-place."
+             src="assets/images/results/novice-results.svg" data-fallback="Novice results" data-src-hint="assets/images/results/novice-results.svg" />
+      </div>
+      <figcaption><strong>Novice completion times and success rates.</strong> "VR" is GHOST. Among successful trials,
+        GHOST's completion times were similar to or faster than the tablet's.</figcaption>
+    </figure>
+
+    <h3 class="minihead minihead--lg">Expert study</h3>
+    <p class="prose">
+      Three authors who were experienced with every interface each attempted all nine tasks with three interfaces: full
+      GHOST, an RGB-only GHOST ablation (the same VR controls without the 3D point-cloud scene), and the tablet. A task
+      was infeasible for an expert if they failed more than three of five attempts.
+    </p>
+    <div class="callouts callouts--row">
+      <div class="callout"><div class="callout__big">1.47×</div><div class="callout__lbl">average per-task speedup over the tablet, on the seven tasks the tablet could do</div></div>
+      <div class="callout"><div class="callout__big">2:48 <span>vs. 7:09</span></div><div class="callout__lbl">box pick-and-place time, GHOST vs. tablet (the largest gain)</div></div>
+      <div class="callout"><div class="callout__big">26/27 <span>vs. 20/27</span></div><div class="callout__lbl">feasible expert–task pairs, GHOST vs. tablet</div></div>
+    </div>
+
+    <div class="table-scroll">
+      <table class="table table--feas">
+        <caption>Expert task feasibility. ✓ = feasible for all three experts; 2/3 = feasible for two of three; ✗ = infeasible for all.</caption>
+        <thead>
+          <tr><th scope="col">Task</th><th scope="col">GHOST (ours)</th><th scope="col">RGB-only GHOST</th><th scope="col">Tablet</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">1 · Plush Toy Handoff</th><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><th scope="row">2 · Box Pick &amp; Place</th><td class="y">✓</td><td class="p">2/3</td><td class="y">✓</td></tr>
+          <tr><th scope="row">3 · Cube Stacking</th><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><th scope="row">4 · Cube Collection</th><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><th scope="row">5 · Bag Filling</th><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><th scope="row">6 · Door Passthrough</th><td class="y">✓</td><td class="p">2/3</td><td class="p">2/3</td></tr>
+          <tr><th scope="row">7 · Dust-pan Sweep</th><td class="y">✓</td><td class="p">1/3</td><td class="n">✗</td></tr>
+          <tr><th scope="row">8 · Bedsheet Folding</th><td class="p">2/3</td><td class="p">2/3</td><td class="n">✗</td></tr>
+          <tr><th scope="row">9 · Rope Tying</th><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row">Feasible expert–task pairs</th><td>26/27</td><td>22/27</td><td>20/27</td></tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <figure class="results-fig">
+      <div class="media media--chart">
+        <img class="fig" alt="Expert completion times per task for the tablet, RGB-only GHOST and full GHOST."
+             src="assets/images/results/expert-times.svg" data-fallback="Expert completion times" data-src-hint="assets/images/results/expert-times.svg" />
+      </div>
+      <figcaption><strong>Expert completion times.</strong> "VR Exocentric (Ours)" is full GHOST and "VR Egocentric" is
+        the RGB-only ablation. Every expert failed dust-pan sweep and bedsheet folding with the tablet.</figcaption>
+    </figure>
+
+    <p class="prose prose--note">
+      <strong>What drives the gains.</strong> RGB-only GHOST already gets much of the speedup, so most of the time
+      saving comes from mapping the operator's hands directly to the grippers. The 3D scene mainly adds reliability:
+      it raised feasible expert–task pairs from 22/27 to 26/27, mostly on tasks that need spatial reasoning across both
+      robots. Its benefit depends on reconstruction quality. On deformable or cluttered objects (bag filling, rope
+      tying), an inaccurate point cloud can slow operators down.
+    </p>
+
+    <h3 class="minihead minihead--lg">Depth completion and latency</h3>
+    <p class="prose">
+      SpotObserver fills in the robots' sparse, noisy depth with PromptDA running on the GPU, which gives a much more
+      complete 3D scene.
+    </p>
+    <div class="split">
+      <figure>
+        <div class="media"><img class="fig" alt="Point cloud from raw sensor depth: sparse and noisy." src="assets/images/results/depth-sparse.jpg" data-fallback="Raw depth" data-src-hint="assets/images/results/depth-sparse.jpg" /></div>
+        <figcaption><strong>Raw sensor depth</strong></figcaption>
+      </figure>
+      <figure>
+        <div class="media"><img class="fig" alt="Point cloud after depth completion: dense and complete." src="assets/images/results/depth-completed.jpg" data-fallback="Completed depth" data-src-hint="assets/images/results/depth-completed.jpg" /></div>
+        <figcaption><strong>After depth completion</strong></figcaption>
+      </figure>
+    </div>
+    <div class="table-scroll">
+      <table class="table table--compact table--latency">
+        <caption>Average SpotObserver latency per stage.</caption>
+        <thead><tr><th scope="col">Sensor-frame delivery</th><th scope="col">Depth completion</th><th scope="col">Render</th></tr></thead>
+        <tbody><tr><td>230&nbsp;ms</td><td>131&nbsp;ms</td><td>14&nbsp;ms</td></tr></tbody>
+      </table>
     </div>
   </section>
 
