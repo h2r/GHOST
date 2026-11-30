@@ -31,7 +31,7 @@
         <a href="#system">System</a>
         <a href="#tasks">Tasks</a>
         <a href="#results">Results</a>
-        <a href="#setup">Setup</a>
+        <a href="https://github.com/h2r/GHOST#readme">Setup ↗</a>
         <a href="#bibtex">BibTeX</a>
       </nav>
     </div>
@@ -72,7 +72,7 @@
         <a class="btn" href="https://github.com/h2r/GHOST">
           <span class="btn__icon" aria-hidden="true">&lt;/&gt;</span> Code
         </a>
-        <a class="btn" href="#setup">
+        <a class="btn" href="https://github.com/h2r/GHOST#readme">
           <span class="btn__icon" aria-hidden="true">🛠️</span> Setup
         </a>
       </div>
@@ -337,115 +337,6 @@
         <tbody><tr><td>230&nbsp;ms</td><td>131&nbsp;ms</td><td>14&nbsp;ms</td></tr></tbody>
       </table>
     </div>
-  </section>
-
-  <!-- ===================== SETUP ===================== -->
-  <section id="setup" class="section wrap">
-    <h2 class="section__title">Setup</h2>
-    <p class="prose">
-      GHOST is split across three repositories. The ROS&nbsp;2 server runs on an Ubuntu machine on the robots'
-      network. The Unity VR client and SpotObserver run together on a Windows PC with the headset attached.
-    </p>
-
-    <div class="table-scroll">
-      <table class="table table--setup">
-        <thead>
-          <tr><th>Component</th><th>Repository</th><th>Runs on</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Unity VR client</th>
-            <td><a href="https://github.com/h2r/GHOST">h2r/GHOST</a></td>
-            <td>Windows&nbsp;10/11, NVIDIA GPU, Meta Quest&nbsp;3</td>
-          </tr>
-          <tr>
-            <th scope="row">ROS&nbsp;2 server</th>
-            <td><a href="https://github.com/h2r/spot_ros2_multi_ws">h2r/spot_ros2_multi_ws</a></td>
-            <td>Ubuntu&nbsp;22.04, ROS&nbsp;2 Humble</td>
-          </tr>
-          <tr>
-            <th scope="row">SpotObserver (perception)</th>
-            <td><a href="https://github.com/h2r/SpotObserver">h2r/SpotObserver</a></td>
-            <td>Included in GHOST as prebuilt DLLs (<a href="https://github.com/fmz/SpotObserver-release">SpotObserver-release</a>)</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <p class="prose">
-      The server workspace pulls in these packages as git submodules:
-      <a href="https://github.com/h2r/spot_ros2">h2r/spot_ros2</a> (the Spot ROS&nbsp;2 driver),
-      <a href="https://github.com/h2r/spot_ros2_multi">h2r/spot_ros2_multi</a> (multi-robot localization and
-      coordination), <a href="https://github.com/siemens/ros-sharp">ROS#</a>'s <code>file_server2</code> (the
-      rosbridge link to Unity), and <a href="https://github.com/koide3/small_gicp">small_gicp</a> (LiDAR ICP
-      alignment). Hardware: two Boston Dynamics Spot robots with arms.
-    </p>
-
-    <h3 class="minihead minihead--lg">1 · ROS&nbsp;2 server (Ubuntu&nbsp;22.04)</h3>
-    <p class="prose">
-      Clone the workspace with its submodules, install dependencies (including the Spot SDK), and build. Some
-      submodule URLs use SSH, so you need a GitHub SSH key set up. A Docker setup is also available; see the
-      <a href="https://github.com/h2r/spot_ros2_multi_ws">workspace README</a>.
-    </p>
-    <div class="code">
-      <button class="code__copy" type="button" data-copy="setup-server">Copy</button>
-      <pre id="setup-server">git clone --recursive git@github.com:h2r/spot_ros2_multi_ws.git
-cd spot_ros2_multi_ws
-rosdep install --from-paths src --ignore-src -r -y
-(cd src/spot_ros2 &amp;&amp; ./install_spot_ros2.sh)   # Spot SDK + driver deps
-colcon build --symlink-install
-source install/setup.bash</pre>
-    </div>
-    <p class="prose">
-      Write one config file per robot, with its IP address, username, and password. The examples are named after our
-      robots (<code>gouger</code> and <code>tusker</code>):
-    </p>
-    <div class="code">
-      <button class="code__copy" type="button" data-copy="setup-config">Copy</button>
-      <pre id="setup-config">mkdir -p ~/spot_configs
-cp src/spot_multi/configs/spot_gouger.yaml \
-   src/spot_multi/configs/spot_tusker.yaml ~/spot_configs/
-# edit hostname / username / password in each file</pre>
-    </div>
-    <p class="prose">
-      Start everything with <code>./launch_multi_spot.sh</code>, which opens a tmux session. To start each part in its
-      own terminal instead:
-    </p>
-    <div class="code">
-      <button class="code__copy" type="button" data-copy="setup-launch">Copy</button>
-      <pre id="setup-launch">ros2 launch spot_driver spot_driver.launch.py config_file:=$HOME/spot_configs/spot_gouger.yaml
-ros2 launch spot_driver spot_driver.launch.py config_file:=$HOME/spot_configs/spot_tusker.yaml
-ros2 launch file_server2 ros_sharp_communication.launch.py   # rosbridge for Unity, port 9090
-ros2 launch spot_multi spot_multi.launch.py</pre>
-    </div>
-
-    <h3 class="minihead minihead--lg">2 · Unity VR client (Windows)</h3>
-    <p class="prose">
-      Clone GHOST with <code>--recursive</code> so you also get the SpotObserver DLLs. Then copy the DLLs into the
-      Unity project. Run the copy script from Git Bash:
-    </p>
-    <div class="code">
-      <button class="code__copy" type="button" data-copy="setup-client">Copy</button>
-      <pre id="setup-client">git clone --recursive https://github.com/h2r/GHOST.git
-cd GHOST
-./SpotObserver-release/copy_dll.sh   # copies the DLLs into Assets/Plugins/x86_64</pre>
-    </div>
-    <ol class="prose setup-steps">
-      <li>Install <a href="https://unity.com/download">Unity Hub</a> and Unity <strong>6000.2.8f1</strong>, with
-          <em>Android Build Support</em> and its sub-modules. Older versions are in the
-          <a href="https://unity.com/releases/editor/archive">Unity archive</a>.</li>
-      <li>Open the <code>GHOST</code> folder in Unity Hub, then open the scene <code>Assets/Scenes/ghost.unity</code>.</li>
-      <li>Point Unity at your ROS&nbsp;2 server: type <code>t:RosConnector</code> in the Hierarchy search box, select
-          every result, and set <em>Ros Bridge Server Url</em> to <code>ws://&lt;server-ip&gt;:9090</code>.</li>
-      <li>Select each robot's <code>SpotObserverClient</code> component and set <em>Robot IP</em>, <em>Username</em>,
-          and <em>Password</em>. SpotObserver pulls RGB-D directly from each robot, not through ROS.</li>
-      <li>Connect the Quest&nbsp;3 to the PC with Meta Quest Link and press <strong>Play</strong>. GHOST runs on the PC
-          in the Unity Editor, not as a standalone Quest app, because SpotObserver needs the PC's NVIDIA GPU.</li>
-    </ol>
-    <p class="prose prose--note">
-      To use GHOST with a different robot, publish its URDF to Unity through ROS# (<code>file_server2</code>). See the
-      <a href="https://github.com/h2r/GHOST">GHOST README</a> for contribution guidelines and the latest notes.
-    </p>
   </section>
 
   <!-- ===================== BIBTEX ===================== -->
