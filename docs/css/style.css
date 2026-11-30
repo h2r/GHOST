@@ -121,6 +121,7 @@ a:hover { text-decoration: underline; }
 .authors__list { font-size: 1.06rem; font-weight: 600; margin: 0 0 4px; color: var(--text); }
 .authors__list a { color: var(--accent); }
 .authors__list sup { font-weight: 500; color: var(--text-mut); }
+.authors__list span { white-space: nowrap; }
 .authors__affil { font-size: .9rem; color: var(--text-mut); margin: 0; }
 
 /* ---------- CTA BUTTONS ---------- */
@@ -359,6 +360,21 @@ figcaption strong { color: var(--text-soft); }
 }
 .code__copy:hover { color: var(--text); }
 .code__copy.copied { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, var(--border)); }
+
+/* ---------- SETUP ---------- */
+.card__link { margin-top: 12px !important; font-size: .86rem !important; font-weight: 600; }
+.prose code, .table code {
+  font-family: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+  font-size: .86em; padding: 1px 6px; border-radius: 6px;
+  background: var(--bg-alt); border: 1px solid var(--border); color: var(--text);
+}
+.table--setup { max-width: 760px; margin-inline: auto; }
+.table--setup th, .table--setup td { text-align: left; }
+#setup .code { margin-bottom: 18px; }
+#setup .code pre { padding-top: 46px; }  /* keep long lines clear of the Copy button */
+#setup .minihead--lg { max-width: 760px; margin: 34px auto 10px; }
+.setup-steps { padding-left: 1.3em; }
+.setup-steps li { margin-bottom: 8px; }
 
 /* ---------- FOOTER ---------- */
 .footer { border-top: 1px solid var(--border); padding: 30px 0; margin-top: 20px; text-align: center; }

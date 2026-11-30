@@ -19,21 +19,6 @@
 </head>
 <body>
 
-  <!--
-  ============================================================================
-  DE-ANONYMIZATION NOTE (page is intentionally anonymous for blind review)
-  To reveal authors for the camera-ready / public version:
-    1. Replace the "Anonymous Authors" block in the hero (id="authors") with the
-       markup in the commented <template> right below it.
-    2. Un-disable the arXiv / Code buttons and add real links.
-    3. Update the BibTeX entry at the bottom (id="bibtex").
-    4. Optionally add affiliation logos and an acknowledgements section.
-
-  The real author list is intentionally NOT stored in this public file —
-  copy it from the paper's LaTeX source when de-anonymizing.
-  ============================================================================
-  -->
-
   <!-- ===================== NAV ===================== -->
   <header class="nav" id="top">
     <div class="nav__inner">
@@ -45,6 +30,7 @@
         <a href="#abstract">Abstract</a>
         <a href="#system">System</a>
         <a href="#tasks">Tasks</a>
+        <a href="#setup">Setup</a>
         <a href="#bibtex">BibTeX</a>
       </nav>
     </div>
@@ -53,37 +39,41 @@
   <!-- ===================== HERO ===================== -->
   <section class="hero">
     <div class="wrap">
-      <p class="hero__eyebrow">Under Review · 2026 · Anonymous Submission</p>
+      <p class="hero__eyebrow">IEEE Robotics and Automation Letters (RA-L) · 2026</p>
       <h1 class="hero__title">GHOST in the Robots</h1>
       <p class="hero__subtitle">Real-Time Exocentric Dual-Robot VR Teleoperation from Onboard Cameras</p>
 
       <div class="authors" id="authors">
-        <p class="authors__list">Anonymous Authors</p>
-        <p class="authors__affil">Affiliations withheld for double-blind review</p>
-      </div>
-
-      <!-- De-anonymized author block — swap the above <div id="authors"> for this when public
-           (fill in names/affiliations from the paper's LaTeX source):
-      <div class="authors" id="authors">
         <p class="authors__list">
-          <a href="#">Author One</a><sup>*1</sup>,
-          <a href="#">Author Two</a><sup>*1</sup>,
-          <a href="#">Author Three</a><sup>2</sup>
+          <span>Yichen Wei<sup>*1</sup></span>,
+          <span>Faisal Zaghloul<sup>*1</sup></span>,
+          <span>Soujanya C Aryal<sup>1</sup></span>,
+          <span>Aanya K. Agrawal<sup>1</sup></span>,
+          <span>Chengfan Li<sup>1</sup></span>,
+          <span>Jason Xinyu Liu<sup>1,2</sup></span>,
+          <span>James Tompkin<sup>1</sup></span>,
+          <span>Stefanie Tellex<sup>1</sup></span>
         </p>
-        <p class="authors__affil"><sup>1</sup>Institution One &nbsp;·&nbsp; <sup>2</sup>Institution Two &nbsp;·&nbsp; <sup>*</sup>Equal contribution</p>
+        <p class="authors__affil">
+          <sup>1</sup>Brown University &nbsp;·&nbsp;
+          <sup>2</sup>MIT CSAIL (work done at Brown) &nbsp;·&nbsp;
+          <sup>*</sup>Equal contribution
+        </p>
       </div>
-      -->
 
       <div class="cta">
-        <a class="btn btn--primary" href="assets/pdf/paper.pdf" data-optional-pdf>
+        <a class="btn btn--primary" href="https://arxiv.org/pdf/2608.29080">
           <span class="btn__icon" aria-hidden="true">📄</span> Paper
         </a>
-        <span class="btn btn--disabled" title="Available after review" aria-disabled="true">
-          <span class="btn__icon" aria-hidden="true">📚</span> arXiv <em>· soon</em>
-        </span>
-        <span class="btn btn--disabled" title="Open-source release after review" aria-disabled="true">
-          <span class="btn__icon" aria-hidden="true">&lt;/&gt;</span> Code <em>· soon</em>
-        </span>
+        <a class="btn" href="https://arxiv.org/abs/2608.29080">
+          <span class="btn__icon" aria-hidden="true">📚</span> arXiv
+        </a>
+        <a class="btn" href="https://github.com/h2r/GHOST">
+          <span class="btn__icon" aria-hidden="true">&lt;/&gt;</span> Code
+        </a>
+        <a class="btn" href="#setup">
+          <span class="btn__icon" aria-hidden="true">🛠️</span> Setup
+        </a>
       </div>
     </div>
 
@@ -196,18 +186,21 @@
         <h3 class="card__title">Unity VR Client</h3>
         <p>Renders the 3D scene as dynamic point clouds and live robot models, and gives the operator mode-switching
            control for independent or coordinated operation.</p>
+        <p class="card__link"><a href="https://github.com/h2r/GHOST">h2r/GHOST →</a></p>
       </div>
       <div class="card">
         <div class="card__tag">Server</div>
         <h3 class="card__title">ROS2 Server</h3>
         <p>Manages low-bandwidth state streaming, command execution, multi-robot localization, and synchronized
            navigation between the two robots.</p>
+        <p class="card__link"><a href="https://github.com/h2r/spot_ros2_multi_ws">h2r/spot_ros2_multi_ws →</a></p>
       </div>
       <div class="card">
         <div class="card__tag">Perception</div>
         <h3 class="card__title">SpotObserver</h3>
         <p>A GPU-accelerated library that bypasses ROS messaging to pull RGB-D directly from each robot, runs real-time
            depth completion, and produces dense point clouds with minimal latency for Unity to render.</p>
+        <p class="card__link"><a href="https://github.com/h2r/SpotObserver">h2r/SpotObserver →</a></p>
       </div>
     </div>
   </section>
@@ -241,27 +234,141 @@
     </div>
   </section>
 
-  <!-- ===================== BIBTEX ===================== -->
-  <!-- <section id="bibtex" class="section wrap">
-    <h2 class="section__title">BibTeX</h2>
-    <p class="prose prose--muted">Anonymous placeholder — update with author names and venue for the camera-ready version.</p>
+  <!-- ===================== SETUP ===================== -->
+  <section id="setup" class="section wrap">
+    <h2 class="section__title">Setup</h2>
+    <p class="prose">
+      GHOST is split across three repositories. The ROS&nbsp;2 server runs on an Ubuntu machine on the robots'
+      network. The Unity VR client and SpotObserver run together on a Windows PC with the headset attached.
+    </p>
+
+    <div class="table-scroll">
+      <table class="table table--setup">
+        <thead>
+          <tr><th>Component</th><th>Repository</th><th>Runs on</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Unity VR client</th>
+            <td><a href="https://github.com/h2r/GHOST">h2r/GHOST</a></td>
+            <td>Windows&nbsp;10/11, NVIDIA GPU, Meta Quest&nbsp;3</td>
+          </tr>
+          <tr>
+            <th scope="row">ROS&nbsp;2 server</th>
+            <td><a href="https://github.com/h2r/spot_ros2_multi_ws">h2r/spot_ros2_multi_ws</a></td>
+            <td>Ubuntu&nbsp;22.04, ROS&nbsp;2 Humble</td>
+          </tr>
+          <tr>
+            <th scope="row">SpotObserver (perception)</th>
+            <td><a href="https://github.com/h2r/SpotObserver">h2r/SpotObserver</a></td>
+            <td>Included in GHOST as prebuilt DLLs (<a href="https://github.com/fmz/SpotObserver-release">SpotObserver-release</a>)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="prose">
+      The server workspace pulls in these packages as git submodules:
+      <a href="https://github.com/h2r/spot_ros2">h2r/spot_ros2</a> (the Spot ROS&nbsp;2 driver),
+      <a href="https://github.com/h2r/spot_ros2_multi">h2r/spot_ros2_multi</a> (multi-robot localization and
+      coordination), <a href="https://github.com/siemens/ros-sharp">ROS#</a>'s <code>file_server2</code> (the
+      rosbridge link to Unity), and <a href="https://github.com/koide3/small_gicp">small_gicp</a> (LiDAR ICP
+      alignment). Hardware: two Boston Dynamics Spot robots with arms.
+    </p>
+
+    <h3 class="minihead minihead--lg">1 · ROS&nbsp;2 server (Ubuntu&nbsp;22.04)</h3>
+    <p class="prose">
+      Clone the workspace with its submodules, install dependencies (including the Spot SDK), and build. Some
+      submodule URLs use SSH, so you need a GitHub SSH key set up. A Docker setup is also available; see the
+      <a href="https://github.com/h2r/spot_ros2_multi_ws">workspace README</a>.
+    </p>
     <div class="code">
-      <button class="code__copy" type="button" data-copy>Copy</button>
-      <pre id="bibtex-src">@article{ghost2026,
-  title   = {GHOST in the Robots: Real-Time Exocentric Dual-Robot
-             VR Teleoperation from Onboard Cameras},
-  author  = {Anonymous Authors},
-  journal = {Under Review},
-  year    = {2026}
+      <button class="code__copy" type="button" data-copy="setup-server">Copy</button>
+      <pre id="setup-server">git clone --recursive git@github.com:h2r/spot_ros2_multi_ws.git
+cd spot_ros2_multi_ws
+rosdep install --from-paths src --ignore-src -r -y
+(cd src/spot_ros2 &amp;&amp; ./install_spot_ros2.sh)   # Spot SDK + driver deps
+colcon build --symlink-install
+source install/setup.bash</pre>
+    </div>
+    <p class="prose">
+      Write one config file per robot, with its IP address, username, and password. The examples are named after our
+      robots (<code>gouger</code> and <code>tusker</code>):
+    </p>
+    <div class="code">
+      <button class="code__copy" type="button" data-copy="setup-config">Copy</button>
+      <pre id="setup-config">mkdir -p ~/spot_configs
+cp src/spot_multi/configs/spot_gouger.yaml \
+   src/spot_multi/configs/spot_tusker.yaml ~/spot_configs/
+# edit hostname / username / password in each file</pre>
+    </div>
+    <p class="prose">
+      Start everything with <code>./launch_multi_spot.sh</code>, which opens a tmux session. To start each part in its
+      own terminal instead:
+    </p>
+    <div class="code">
+      <button class="code__copy" type="button" data-copy="setup-launch">Copy</button>
+      <pre id="setup-launch">ros2 launch spot_driver spot_driver.launch.py config_file:=$HOME/spot_configs/spot_gouger.yaml
+ros2 launch spot_driver spot_driver.launch.py config_file:=$HOME/spot_configs/spot_tusker.yaml
+ros2 launch file_server2 ros_sharp_communication.launch.py   # rosbridge for Unity, port 9090
+ros2 launch spot_multi spot_multi.launch.py</pre>
+    </div>
+
+    <h3 class="minihead minihead--lg">2 · Unity VR client (Windows)</h3>
+    <p class="prose">
+      Clone GHOST with <code>--recursive</code> so you also get the SpotObserver DLLs. Then copy the DLLs into the
+      Unity project. Run the copy script from Git Bash:
+    </p>
+    <div class="code">
+      <button class="code__copy" type="button" data-copy="setup-client">Copy</button>
+      <pre id="setup-client">git clone --recursive https://github.com/h2r/GHOST.git
+cd GHOST
+./SpotObserver-release/copy_dll.sh   # copies the DLLs into Assets/Plugins/x86_64</pre>
+    </div>
+    <ol class="prose setup-steps">
+      <li>Install <a href="https://unity.com/download">Unity Hub</a> and Unity <strong>6000.2.8f1</strong>, with
+          <em>Android Build Support</em> and its sub-modules. Older versions are in the
+          <a href="https://unity.com/releases/editor/archive">Unity archive</a>.</li>
+      <li>Open the <code>GHOST</code> folder in Unity Hub, then open the scene <code>Assets/Scenes/ghost.unity</code>.</li>
+      <li>Point Unity at your ROS&nbsp;2 server: type <code>t:RosConnector</code> in the Hierarchy search box, select
+          every result, and set <em>Ros Bridge Server Url</em> to <code>ws://&lt;server-ip&gt;:9090</code>.</li>
+      <li>Select each robot's <code>SpotObserverClient</code> component and set <em>Robot IP</em>, <em>Username</em>,
+          and <em>Password</em>. SpotObserver pulls RGB-D directly from each robot, not through ROS.</li>
+      <li>Connect the Quest&nbsp;3 to the PC with Meta Quest Link and press <strong>Play</strong>. GHOST runs on the PC
+          in the Unity Editor, not as a standalone Quest app, because SpotObserver needs the PC's NVIDIA GPU.</li>
+    </ol>
+    <p class="prose prose--note">
+      To use GHOST with a different robot, publish its URDF to Unity through ROS# (<code>file_server2</code>). See the
+      <a href="https://github.com/h2r/GHOST">GHOST README</a> for contribution guidelines and the latest notes.
+    </p>
+  </section>
+
+  <!-- ===================== BIBTEX ===================== -->
+  <section id="bibtex" class="section wrap">
+    <h2 class="section__title">BibTeX</h2>
+    <div class="code">
+      <button class="code__copy" type="button" data-copy="bibtex-src">Copy</button>
+      <pre id="bibtex-src">@article{wei2026ghost,
+  title   = {{GHOST} in the Robots: Real-Time Exocentric Dual-Robot
+             {VR} Teleoperation from Onboard Cameras},
+  author  = {Wei, Yichen and Zaghloul, Faisal and Aryal, Soujanya C and
+             Agrawal, Aanya K. and Li, Chengfan and Liu, Jason Xinyu and
+             Tompkin, James and Tellex, Stefanie},
+  journal = {IEEE Robotics and Automation Letters},
+  year    = {2026},
+  doi     = {10.1109/LRA.2026.3726328},
+  eprint  = {2608.29080},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO}
 }</pre>
     </div>
-  </section> -->
+  </section>
 
   <!-- ===================== FOOTER ===================== -->
   <footer class="footer">
     <div class="wrap">
-      <p>Anonymous submission · under review. This project page contains no author-identifying information.</p>
-      <p class="footer__sub">Built as a static site · <a href="#top">Back to top ↑</a></p>
+      <p>Brown University · Humans to Robots Lab · <a href="https://github.com/h2r/GHOST">github.com/h2r/GHOST</a></p>
+      <p class="footer__sub"><a href="#top">Back to top ↑</a></p>
     </div>
   </footer>
 

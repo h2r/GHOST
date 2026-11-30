@@ -1,9 +1,8 @@
 /* GHOST project page — behavior
    - Swaps missing images/videos for labeled placeholders (auto-recovers when
      you drop the real file into assets/).
-   - Copy-to-clipboard for BibTeX.
+   - Copy-to-clipboard for BibTeX and setup snippets.
    - Active-section highlighting in the nav.
-   - Disables the Paper button until assets/pdf/paper.pdf exists.
 */
 (function () {
   "use strict";
@@ -38,11 +37,10 @@
     }
   });
 
-  /* ---------- Copy BibTeX ---------- */
-  var copyBtn = document.querySelector("[data-copy]");
-  if (copyBtn) {
+  /* ---------- Copy buttons (BibTeX + setup snippets) ---------- */
+  document.querySelectorAll("[data-copy]").forEach(function (copyBtn) {
     copyBtn.addEventListener("click", function () {
-      var src = document.getElementById("bibtex-src");
+      var src = document.getElementById(copyBtn.getAttribute("data-copy") || "bibtex-src");
       if (!src) return;
       var text = src.textContent;
       var done = function () {
@@ -65,7 +63,7 @@
         document.body.removeChild(ta);
       }
     });
-  }
+  });
 
   /* ---------- Active section highlighting ---------- */
   var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav__links a"));
@@ -92,22 +90,4 @@
     sections.forEach(function (s) { io.observe(s); });
   }
 
-  /* ---------- Disable Paper button until the PDF exists ---------- */
-  var pdfBtn = document.querySelector("[data-optional-pdf]");
-  if (pdfBtn && location.protocol.indexOf("http") === 0) {
-    fetch(pdfBtn.getAttribute("href"), { method: "HEAD" })
-      .then(function (r) {
-        if (!r.ok) disablePdf();
-      })
-      .catch(disablePdf);
-  }
-  function disablePdf() {
-    if (!pdfBtn) return;
-    var span = document.createElement("span");
-    span.className = "btn btn--disabled";
-    span.title = "Paper available after review";
-    span.setAttribute("aria-disabled", "true");
-    span.innerHTML = '<span class="btn__icon" aria-hidden="true">📄</span> Paper <em>· soon</em>';
-    pdfBtn.replaceWith(span);
-  }
 })();
