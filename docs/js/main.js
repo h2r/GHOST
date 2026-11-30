@@ -1,7 +1,7 @@
 /* GHOST project page — behavior
    - Swaps missing images/videos for labeled placeholders (auto-recovers when
      you drop the real file into assets/).
-   - Copy-to-clipboard for BibTeX and setup snippets.
+   - Copy-to-clipboard for BibTeX.
    - Active-section highlighting in the nav.
 */
 (function () {
@@ -37,7 +37,7 @@
     }
   });
 
-  /* ---------- Copy buttons (BibTeX + setup snippets) ---------- */
+  /* ---------- Copy buttons ---------- */
   document.querySelectorAll("[data-copy]").forEach(function (copyBtn) {
     copyBtn.addEventListener("click", function () {
       var src = document.getElementById(copyBtn.getAttribute("data-copy") || "bibtex-src");

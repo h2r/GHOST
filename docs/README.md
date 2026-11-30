@@ -54,9 +54,8 @@ Notes:
 
 ## Setup instructions
 
-The **Setup** section (`#setup` in `index.html`) links the three repos: `h2r/GHOST`
-(Unity client), `h2r/spot_ros2_multi_ws` (ROS 2 server) and `h2r/SpotObserver`
-(perception). Keep it in sync with the top-level `README.md` when the setup changes.
+Setup lives in the top-level repo `README.md`; the page's **Setup** button and nav link
+point to https://github.com/h2r/GHOST#readme.
 
 ## Structure
 
